@@ -1,0 +1,27 @@
+Choose a “slow” UI interaction
+
+e.g. list with heavy images or expensive computations in onPressed.
+
+Record performance trace
+
+Run app with flutter run.
+
+Open DevTools → Performance.
+
+Start recording, perform the slow action, stop recording.
+
+Analyze
+
+Find frame(s) with jank (red bars).
+
+See which function took the most time (e.g., sync work, heavy loops).
+
+Optimize
+
+Move heavy work to compute() or an isolate.
+
+Cache data instead of rebuilding.
+
+Use ListView.builder instead of Column with many children.
+
+Record again and show “before” and “after” traces in screenshots, explaining improvements.

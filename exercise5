@@ -1,0 +1,36 @@
+Reproduce crash
+
+Run app (emulator or device).
+
+Open the screen where error happens.
+
+Look at the red error in console.
+
+Read stack trace
+
+Find first line pointing to your code, e.g.
+lib/screens/profile_screen.dart:42:20
+
+Open that file & line.
+
+Identify null variable
+
+Check which variable is null, e.g. user.name!, user?.email, myList!.
+
+Fix using null-safety:
+
+Add ? where the object might be null:
+
+Text(user?.name ?? 'Guest');
+
+
+Provide default values or guard clauses:
+
+if (user == null) {
+  return const CircularProgressIndicator();
+}
+
+
+Avoid ! unless you’re 100% sure it’s never null.
+
+Re-run app and verify crash is gone.

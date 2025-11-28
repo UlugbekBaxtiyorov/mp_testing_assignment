@@ -1,0 +1,37 @@
+Use DevTools
+
+Run app: flutter run.
+
+Open DevTools > Performance or Flutter Inspector.
+
+Turn on “Rebuild rainbow” or track rebuild counts.
+
+Identify widget that rebuilds a lot
+
+Example: a big widget rebuilding every setState even if only a small part changes.
+
+Refactor
+
+Add const to stateless widgets and constructors where possible.
+
+Extract sub-widgets:
+
+class _ExpensiveChild extends StatelessWidget {
+  const _ExpensiveChild({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // heavy UI
+  }
+}
+
+
+Move logic out of build() into initState() or separate methods.
+
+Verify
+
+Capture “before” screenshot with many rebuilds.
+
+Capture “after” screenshot with reduced rebuilds.
+
+Write 2–3 sentences explaining what changed.

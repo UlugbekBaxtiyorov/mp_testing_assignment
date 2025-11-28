@@ -1,0 +1,53 @@
+Test on 4 sizes
+In Android Studio or VS Code, run different virtual devices:
+
+Small phone
+
+Large phone
+
+Tablet portrait
+
+Tablet landscape
+
+Look for issues
+
+Text or buttons cut off (overflow).
+
+Too much empty space.
+
+Widgets squished.
+
+Fix with responsive widgets
+
+Use Expanded, Flexible, Flex, FittedBox, LayoutBuilder, MediaQuery, etc.
+
+Example:
+
+@override
+Widget build(BuildContext context) {
+  final size = MediaQuery.of(context).size;
+
+  return Scaffold(
+    body: Padding(
+      padding: EdgeInsets.all(size.width * 0.05),
+      child: Column(
+        children: [
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text('Responsive Title'),
+            ),
+          ),
+          Expanded(
+            child: Row(
+              children: const [
+                Expanded(child: Placeholder()),
+                Expanded(child: Placeholder()),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
